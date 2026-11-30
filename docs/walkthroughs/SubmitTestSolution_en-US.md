@@ -2,14 +2,15 @@
 
 ## Coding, Submitting, and Testing
 
-In your source file, you can use these shortcuts to submit or test your code:
+In the problem preview page, press `Ctrl+Enter` (`Cmd+Enter` on macOS) to create and open the problem source file.
 
-| Windows/Linux  | MacOS         | Function           |
-| -------------- | ------------- | ------------------ |
-| `Ctrl+Enter`   | `Cmd+Enter`   | Create source file |
-| `Ctrl+Shift+J` | `Cmd+Shift+J` | Submit code        |
-| `Ctrl+Shift+K` | `Cmd+Shift+K` | Test code          |
+In the source file, you can use these shortcuts to submit or test your code:
 
-You can modify these shortcut mappings in VS Code settings.
+| Windows/Linux  | macOS         | Function    |
+| -------------- | ------------- | ----------- |
+| `Ctrl+Shift+J` | `Cmd+Shift+J` | Submit code |
+| `Ctrl+Shift+K` | `Cmd+Shift+K` | Test code   |
 
-⚠️ Note: You can only use these shortcuts in source files with PTA identifier templates when the extension is activated.
+You can modify these shortcuts in VS Code's Keyboard Shortcuts settings.
+
+⚠️ Note: The submit/test shortcuts only work when the extension is activated and the current source file contains a PTA problem identifier.
