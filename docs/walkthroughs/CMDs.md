@@ -2,6 +2,7 @@
 
 ![commands](../imgs/commands.png)
 
-- `Pintia: Check In PTA`：签到 拼题A 的教育商店。
-- `Pintia: Clear Cache`：如果题目的描述信息与网站不匹配，可以尝试使用该命令清除本地缓存。
-- `Pintia: Refresh Problem Search Index`：为了加快搜索速度，题目索引被事先缓存在本地。如果缺少问题，可以使用该命令刷新索引。
+- `PTA: 签到拼题A教育商店`：签到拼题A 教育商店。
+- `PTA: 清除题目缓存`：如果题目的描述信息与网站不匹配，可以尝试使用该命令清除本地缓存。
+- `PTA: 刷新题目搜索索引`：按题集/题型增量同步本地搜索索引（`~/.pintia/search_index.v2.json`），仅拉取新增题目。
+- `PTA: 刷新题目列表`：重新拉取题目集列表并刷新视图。

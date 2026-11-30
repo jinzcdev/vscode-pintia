@@ -662,43 +662,43 @@
         "snippets": [
             {
                 "language": "c",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "cpp",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "python",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "java",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "javascript",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "csharp",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "go",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "swift",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "vb",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             },
             {
                 "language": "groovy",
-                "path": "./snippets/snippets.json"
+                "path": "%snippets.path%"
             }
         ],
         "walkthroughs": [

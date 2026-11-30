@@ -11,7 +11,7 @@
     "CodeArea to Submit": {
         "prefix": "ptacode",
         "body": ["$LINE_COMMENT @pintia code=start", "${1:Put your code here}", "$LINE_COMMENT @pintia code=end"],
-        "description": "Put your custom test samples in `@pintia code=start/end` and the extension will automatically recognize it when you click the `Submit` button."
+        "description": "Put your code in `@pintia code=start/end` and the extension will automatically recognize it when you click the `Submit` or `Test` button."
     },
     "PTA Note Block": {
         "prefix": "ptanote",
@@ -20,7 +20,7 @@
             "${1:Put your notes here}",
             "@pintia note=end $BLOCK_COMMENT_END"
         ],
-        "description": "Put your custom test samples in `@pintia test=start/end` and the extension will automatically recognize it when you click the `Test` button."
+        "description": "Generate a `@pintia note=start/end` note block. Notes support Markdown syntax."
     },
     "CPP Template (bits/stdc++.h)": {
         "prefix": "ptacpp_stdc++",
@@ -35,9 +35,9 @@
     "Clang Template (stdio)": {
         "prefix": "ptaclang",
         "body": ["#include <stdio.h>", "int main() {", "\t${1}", "\treturn 0;", "}"],
-        "description": "Get the template of clang with header file of `stdio`"
+        "description": "Get the template of clang with header file of `stdio.h`"
     },
-    "Java Template (BufferReader)": {
+    "Java Template (BufferedReader)": {
         "prefix": "ptajava_buffer",
         "body": [
             "import java.io.BufferedReader;",
@@ -52,7 +52,7 @@
             "\t}",
             "}"
         ],
-        "description": "Get the template of java with BufferReader"
+        "description": "Get the template of java with `BufferedReader`"
     },
     "Java Template (Scanner)": {
         "prefix": "ptajava_scanner",

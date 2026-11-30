@@ -1,0 +1,72 @@
+{
+    "自定义测试样例": {
+        "prefix": "ptatest",
+        "body": [
+            "$BLOCK_COMMENT_START @pintia test=start",
+            "${1:在此处填写自定义测试样例}",
+            "@pintia test=end $BLOCK_COMMENT_END"
+        ],
+        "description": "将自定义测试样例放在 `@pintia test=start/end` 中，点击 `测试` 按钮时插件会自动识别。"
+    },
+    "待提交代码区": {
+        "prefix": "ptacode",
+        "body": ["$LINE_COMMENT @pintia code=start", "${1:在此处编写代码}", "$LINE_COMMENT @pintia code=end"],
+        "description": "将代码放在 `@pintia code=start/end` 中，点击 `提交` 或 `测试` 按钮时插件会自动识别。"
+    },
+    "PTA 笔记块": {
+        "prefix": "ptanote",
+        "body": [
+            "$BLOCK_COMMENT_START @pintia note=start",
+            "${1:在此处填写笔记}",
+            "@pintia note=end $BLOCK_COMMENT_END"
+        ],
+        "description": "生成 `@pintia note=start/end` 笔记块，笔记支持 Markdown 语法。"
+    },
+    "C++ 模板（bits/stdc++.h）": {
+        "prefix": "ptacpp_stdc++",
+        "body": ["#include <bits/stdc++.h>", "using namespace std;", "int main() {", "\t${1}", "\treturn 0;", "}"],
+        "description": "插入包含 `bits/stdc++.h` 头文件的 C++ 模板"
+    },
+    "C++ 模板（iostream）": {
+        "prefix": "ptacpp_iostream",
+        "body": ["#include <iostream>", "using namespace std;", "int main() {", "\t${1}", "\treturn 0;", "}"],
+        "description": "插入包含 `iostream` 头文件的 C++ 模板"
+    },
+    "C 模板（stdio.h）": {
+        "prefix": "ptaclang",
+        "body": ["#include <stdio.h>", "int main() {", "\t${1}", "\treturn 0;", "}"],
+        "description": "插入包含 `stdio.h` 头文件的 C 模板"
+    },
+    "Java 模板（BufferedReader）": {
+        "prefix": "ptajava_buffer",
+        "body": [
+            "import java.io.BufferedReader;",
+            "import java.io.IOException;",
+            "import java.io.InputStreamReader;",
+            "",
+            "public class Main {",
+            "\tpublic static void main(String[] args) throws IOException {",
+            "\t\tBufferedReader in = new BufferedReader(new InputStreamReader(System.in));",
+            "\t\t${1}",
+            "\t\tin.close();",
+            "\t}",
+            "}"
+        ],
+        "description": "插入使用 `BufferedReader` 的 Java 模板"
+    },
+    "Java 模板（Scanner）": {
+        "prefix": "ptajava_scanner",
+        "body": [
+            "import java.util.Scanner;",
+            "",
+            "public class Main {",
+            "\tpublic static void main(String[] args) {",
+            "\t\tScanner in = new Scanner(System.in);",
+            "\t\t${1}",
+            "\t\tin.close();",
+            "\t}",
+            "}"
+        ],
+        "description": "插入使用 `Scanner` 的 Java 模板"
+    }
+}
