@@ -1,5 +1,6 @@
 # Publish extension to Open VSX and Visual Studio Marketplace on version tags.
-# https://github.com/marketplace/actions/publish-vs-code-extension
+# Authentication uses OIDC trusted publishing, so no registry tokens are stored.
+# Both registries must have a trusted publisher registered for this workflow file.
 name: Release Extension
 
 on:
@@ -15,7 +16,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # create the draft GitHub release
+      id-token: write # request OIDC tokens for trusted publishing
+    # Uncomment and set the environment name if your trusted publisher registrations pin one.
+    # environment: release
 
     steps:
       - name: Checkout
@@ -24,7 +28,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -37,22 +41,21 @@ jobs:
         run: npm run test
 
       # Package once and publish the same .vsix to both registries.
+      - name: Package extension
+        id: package
+        run: |
+          VSIX_PATH="${RUNNER_TEMP}/${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}.vsix"
+          npx --yes @vscode/vsce@4.1.1 package \
+            --out "$VSIX_PATH" \
+            --baseContentUrl "https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_REF_NAME}" \
+            --baseImagesUrl "https://github.com/${GITHUB_REPOSITORY}/raw/${GITHUB_REF_NAME}"
+          echo "vsix_path=$VSIX_PATH" >> "$GITHUB_OUTPUT"
+
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@v2
-        id: publishToOpenVSX
-        with:
-          pat: ${{ secrets.OPEN_VSX_TOKEN }}
-          baseContentUrl: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}
-          baseImagesUrl: https://github.com/${{ github.repository }}/raw/${{ github.ref_name }}
-          skipDuplicate: true
+        run: npx --yes ovsx@1.4.0 publish --packagePath "${{ steps.package.outputs.vsix_path }}" --trusted-publishing --skip-duplicate
 
       - name: Publish to Visual Studio Marketplace
-        uses: HaaLeo/publish-vscode-extension@v2
-        with:
-          pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
-          registryUrl: https://marketplace.visualstudio.com
-          extensionFile: ${{ steps.publishToOpenVSX.outputs.vsixPath }}
-          skipDuplicate: true
+        run: npx --yes @vscode/vsce@4.1.1 publish --packagePath "${{ steps.package.outputs.vsix_path }}" --oidc --skip-duplicate
 
       - name: Build release notes
         id: release_notes
@@ -86,5 +89,5 @@ jobs:
           name: Release ${{ github.ref_name }}
           draft: true
           body_path: ${{ steps.release_notes.outputs.body_path }}
-          files: ${{ steps.publishToOpenVSX.outputs.vsixPath }}
+          files: ${{ steps.package.outputs.vsix_path }}
           fail_on_unmatched_files: true
