@@ -4,6 +4,19 @@
 
 ---
 
+## [0.14.1] - 2026/11/30
+
+### Documentation
+
+- Updated the README and walkthroughs: screenshots now use GitHub raw URLs, with docs for the answer timer and test-result diff
+- Polished walkthrough copy in both languages, unified command names as `PTA`, and corrected command, setting, and keyboard shortcut references
+- Fixed typos in snippet descriptions and localized snippet names and descriptions
+
+### Changes
+
+- Added Chinese snippets via `snippets/snippets.zh-cn.json`, loaded through `%snippets.path%` according to the UI language
+- Switched publishing to OIDC trusted publishing; long-lived VS Marketplace / Open VSX tokens are no longer required
+
 ## [0.14.0] - 2026/11/24
 
 ### Features
